@@ -1,16 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, User, ShieldCheck, BookOpen } from 'lucide-react';
+import { ShoppingCart, User, ShieldCheck, BookOpen, LogOut } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
+import { UsuarioSesion } from '../context/AuthContext';
 
 interface NavbarProps {
   usuario?: { nombre: string; rol: 'ADMIN' | 'CLIENTE' } | null;
   cantidadCarrito?: number;
 }
 
-export default function Navbar({ usuario = null }: NavbarProps) {
+export default function Navbar({}: NavbarProps) {
   const { cantidadTotal } = useCart();
+  const { usuario, cerrarSesion } = useAuth();
   return (
     <header className="border-b bg-white shadow-sm sticky top-0 z-40">
       <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -52,9 +55,18 @@ export default function Navbar({ usuario = null }: NavbarProps) {
               Iniciar Sesión
             </Link>
           ) : (
-            <div className="flex items-center gap-1.5 text-gray-900">
-              <User className="w-4 h-4" />
-              <span>{usuario.nombre}</span>
+            <div className="flex items-center gap-3 pl-2 border-l">
+              <div className="flex items-center gap-1.5 text-gray-900">
+                <User className="w-4 h-4 text-blue-600" />
+                <span>{usuario.nombre}</span>
+              </div>
+              <button
+                onClick={cerrarSesion}
+                title="Cerrar sesión"
+                className="text-gray-500 hover:text-red-600 p-1"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
           )}
         </div>

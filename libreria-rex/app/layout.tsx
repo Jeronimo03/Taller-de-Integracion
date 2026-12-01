@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import { CartProvider } from '@/context/CartContext';
+import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   title: "Librería Rex",
@@ -17,11 +18,13 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
-        <CartProvider>
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <ChatbotWidget />
-        </CartProvider>
+        <AuthProvider>
+          <CartProvider>
+              <Navbar />
+              <div className="flex-1">{children}</div>
+              <ChatbotWidget />
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

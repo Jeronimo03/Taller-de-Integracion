@@ -4,14 +4,15 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Trash2, Plus, Minus, ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 
 export default function CarritoPage() {
   const { items, actualizarCantidad, eliminarDelCarrito, vaciarCarrito, montoTotal } = useCart();
   const [especificaciones, setEspecificaciones] = useState('');
   const [pedidoConfirmado, setPedidoConfirmado] = useState(false);
 
-  // Simulación de sesión (en el Paso 3 vendrá de tu autenticación real)
-  const usuarioLogueado =  false; // Cambiar a false para probar el bloqueo a invitados
+  const { usuario } = useAuth();
+  const usuarioLogueado = Boolean(usuario);
 
   const handleConfirmarPedido = (e: React.FormEvent) => {
     e.preventDefault();
